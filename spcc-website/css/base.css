@@ -1,0 +1,193 @@
+/* ==========================================================
+   base.css — shared by every page
+   Fonts, colors, blurred court background, header, footer,
+   navigation buttons and arrow buttons.
+   ========================================================== */
+
+:root {
+  --navy: #042662;
+  --navy-deep: #001167;
+  --navy-card: #002e8a;
+  --yellow: #fffb00;
+  --yellow-btn: #ffee00;
+  --yellow-border: #fff126;
+  --lime: #e1ff00;
+  --gray-field: #d9d9d9;
+  --green: #00ff15;
+  --red: #ff383c;
+
+  --font-display: "Anton", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-ui: "Bungee", "Arial Black", Impact, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: #000;
+  background: var(--navy);
+  position: relative;
+  isolation: isolate;
+}
+
+/* ---------- Background: school covered court, blurred ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -30px;            /* bleed so the blur doesn't show soft edges */
+  z-index: -1;
+  background: url("../images/court.webp") center / cover no-repeat;
+  filter: blur(5px);
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; text-transform: inherit; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--yellow);
+  border-radius: 0 0 20px 20px;
+  padding-bottom: 19px;               /* the yellow band under the navy bar */
+}
+.site-header__bar {
+  position: relative;
+  height: 167px;
+  background: var(--navy);
+}
+.site-header__logo {
+  position: absolute;
+  left: 46px;
+  top: 47px;
+  display: block;
+}
+.site-header__logo img {
+  height: 74px;
+  width: auto;
+}
+.site-header__title {
+  position: absolute;
+  right: 125px;
+  top: 28px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: .5px;
+  color: #fff;
+  text-align: right;
+}
+
+/* ---------- Navigation buttons ---------- */
+.site-nav {
+  position: absolute;
+  right: 125px;
+  top: 110px;
+  display: flex;
+  gap: 34px;
+}
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 39px;
+  padding: 0 14px;
+  min-width: 97px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: var(--yellow-btn);
+  color: var(--navy-deep);
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .28);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease, color .15s ease;
+}
+.nav-btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .28);
+}
+.nav-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .28);
+}
+.nav-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+/* the page the visitor is currently on */
+.nav-btn.is-active {
+  background: var(--navy-deep);
+  color: var(--yellow);
+  border-color: var(--yellow);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .45);
+}
+
+/* ---------- Main ---------- */
+.site-main {
+  flex: 1 0 auto;
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--yellow);
+  border-radius: 20px 20px 0 0;
+  padding-top: 18px;
+}
+.site-footer__bar {
+  height: 95px;
+  background: var(--navy);
+}
+
+/* ---------- Arrow buttons (back / forward) ---------- */
+.arrow-btn {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 59px;
+  height: 59px;
+  border-radius: 10px;
+  background: var(--navy-deep);
+  color: var(--yellow-btn);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .35);
+  transition: transform .15s ease, background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.arrow-btn svg { width: 38px; height: 38px; }
+.arrow-btn:hover {
+  background: var(--yellow-btn);
+  color: var(--navy-deep);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 rgba(0, 0, 0, .35);
+}
+.arrow-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
+.arrow-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.arrow-btn--back    { left: 32px;  top: 12px; }
+.arrow-btn--forward { right: 45px; top: 32px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 1100px) {
+  .site-header__bar { height: auto; min-height: 167px; padding: 24px 24px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .site-header__logo, .site-header__title, .site-nav { position: static; }
+  .site-header__logo img { height: 56px; }
+  .site-header__title { font-size: 34px; text-align: left; }
+  .site-nav { flex-wrap: wrap; gap: 14px; margin-left: auto; }
+  .arrow-btn--forward { right: 16px; }
+  .arrow-btn--back { left: 16px; }
+}

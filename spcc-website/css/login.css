@@ -1,0 +1,106 @@
+/* ==========================================================
+   login.css — index.html (log in)
+   ========================================================== */
+
+.login-main {
+  display: flex;
+  justify-content: center;
+  padding: 92px 16px 165px;
+}
+
+.login-box {
+  position: relative;
+  width: 557px;
+  max-width: 100%;
+  min-height: 468px;
+  padding: 57px 40px 40px;
+  background: #d9d9d9;
+  border: 1px solid #333;
+  border-radius: 25px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+
+.login-avatar {
+  width: 167px;
+  height: 167px;
+  margin: 0 auto 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+}
+.login-avatar svg { width: 92px; height: 92px; }
+
+.login-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 312px;
+  max-width: 100%;
+  height: 43px;
+  margin: 0 auto 18px;
+  padding: 0 8px 0 7px;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 10px;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+.login-field:focus-within {
+  border-color: var(--navy-deep);
+  box-shadow: 0 0 0 3px var(--yellow-border);
+}
+.login-field label {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+.login-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  text-transform: none;
+}
+
+.login-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 46px;
+  padding: 0 20px;
+}
+
+/* White pill buttons (Register / Log in) */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-width: 92px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  box-shadow: 0 4px 2px rgba(0, 0, 0, .25);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease, color .15s ease;
+}
+.pill-btn:hover {
+  background: var(--navy-deep);
+  color: var(--yellow);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 4px rgba(0, 0, 0, .3);
+}
+.pill-btn:active { transform: translateY(2px); box-shadow: 0 1px 1px rgba(0, 0, 0, .3); }
+.pill-btn:focus-visible { outline: 3px solid var(--navy-deep); outline-offset: 3px; }
+.pill-btn--primary { background: var(--yellow-btn); }

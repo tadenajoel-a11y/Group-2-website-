@@ -1,0 +1,195 @@
+/* ==========================================================
+   records.css — list-of-rankings.html, list-of-records.html
+   and certificate-of-enrollment.html (shared table layout)
+   ========================================================== */
+
+.records-grid {
+  display: grid;
+  grid-template-columns: 771px 483px;
+  gap: 54px;
+  align-items: start;
+  padding: 83px 0 26px 43px;
+}
+
+/* ---------- Filter fields (Name / Section / Year) ---------- */
+.filters {
+  display: flex;
+  margin: 0 0 19px 34px;
+}
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 12px;
+  background: var(--gray-field);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .25);
+  transition: background-color .15s ease, box-shadow .15s ease;
+}
+.field:hover { background: #e8e8e8; }
+.field:focus-within {
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--yellow-border), 0 3px 0 rgba(0, 0, 0, .25);
+}
+.field label {
+  flex: none;
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+.field input,
+.field select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  text-transform: none;
+}
+.field--name    { width: 226px; }
+.field--section { width: 192px; margin-left: 23px; }
+.field--year    { width: 195px; margin-left: 66px; }
+.field--year-far { margin-left: 281px; }   /* keeps "Year" in the same spot when there is no Section field */
+
+/* ---------- Table (dark plate + white sheet) ---------- */
+.records-plate {
+  height: 541px;
+  padding: 0 17px 0 15px;
+  background: var(--navy-deep);
+  border-radius: 40px;
+}
+.records-sheet {
+  height: 100%;
+  padding-top: 44px;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 40px;
+}
+.records-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+}
+.records-table col.col-index { width: 39px; }
+.records-table col.col-cards { width: 194px; }
+.records-table col.col-years { width: 136px; }
+
+.records-table th {
+  height: 45px;
+  padding: 0 6px;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+  font-size: 20px;
+  font-weight: 400;
+  text-align: center;
+}
+.records-table td {
+  height: 42px;
+  padding: 0 10px;
+  font-size: 16px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.records-table th + th,
+.records-table td + td { border-left: 2px solid #000; }
+.records-table tbody tr:hover td { background: #fffde0; }
+
+/* ---------- Right column ---------- */
+.records-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.records-side--rankings   { padding-top: 85px; }
+.records-side--detail     { padding-top: 6px; }
+
+/* yellow pill titles (GRADES, CERTIFICATE, HISTORY ...) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  margin: 0;
+  padding: 0 28px;
+  background: #fff700;
+  border-radius: 30px;
+  color: var(--navy-deep);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* white boxes with dark border plate */
+.well {
+  width: 483px;
+  max-width: 100%;
+  padding: 0 8px;
+  background: var(--navy-deep);
+  border-radius: 28px;
+}
+.well__inner {
+  height: 170px;
+  padding: 14px 18px;
+  overflow: auto;
+  background: #fff;
+  border-radius: 28px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  text-transform: none;
+}
+.well--narrow { width: 292px; padding: 0 10px; border-radius: 30px; }
+.well--narrow .well__inner { border-radius: 30px; }
+.well--tall { padding-top: 3px; }
+.well--tall .well__inner { height: 446px; }
+
+.records-side .chip + .well       { margin-top: 10px; }
+.records-side--detail .chip + .well { margin-top: 25px; }
+.records-side .well + .chip       { margin-top: 33px; }
+.records-side .chip + .well--narrow { margin-top: 17px; }
+
+/* ---------- EDIT / DONE buttons ---------- */
+.action-row {
+  display: flex;
+  justify-content: center;
+  gap: 78px;
+  margin-top: 17px;
+}
+.action-btn {
+  width: 116px;
+  height: 42px;
+  border: 0;
+  border-radius: 30px;
+  color: var(--navy-deep);
+  font-family: var(--font-ui);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .35);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.action-btn--edit { background: var(--green); }
+.action-btn--done { background: var(--red); }
+.action-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08) saturate(1.1);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, .35);
+}
+.action-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .35); filter: brightness(.95); }
+.action-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 1360px) {
+  .records-grid { grid-template-columns: minmax(0, 771px); justify-content: center; padding: 83px 16px 40px; }
+  .records-side--rankings, .records-side--detail { padding-top: 0; }
+  .filters { margin-left: 0; flex-wrap: wrap; gap: 12px; }
+  .field--name, .field--section, .field--year, .field--year-far { margin-left: 0; width: 200px; }
+  .arrow-btn--forward { top: 12px; }
+}

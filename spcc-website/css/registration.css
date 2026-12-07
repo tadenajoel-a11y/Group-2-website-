@@ -1,0 +1,46 @@
+/* ==========================================================
+   registration.css — registration.html
+   ========================================================== */
+
+.registration-main { padding: 28px 45px 30px; }
+
+.page-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 487px;
+  max-width: 100%;
+  height: 121px;
+  margin: 0;
+  background: var(--navy);
+  border: 5px solid var(--yellow-btn);
+  border-radius: 30px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 60px;
+  letter-spacing: 1px;
+}
+
+.registration-card {
+  max-width: 1286px;
+  min-height: 517px;
+  margin: 27px auto 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #fff;
+  text-align: center;
+}
+.registration-card p {
+  max-width: 763px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1.15;
+}
+
+@media (max-width: 700px) {
+  .page-pill { font-size: 38px; height: 90px; }
+  .registration-card p { font-size: 32px; }
+}

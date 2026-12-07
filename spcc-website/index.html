@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Systems Plus Computer College</title>
+  <link rel="icon" href="images/seal.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__bar">
+      <a class="site-header__logo" href="home.html"><img src="images/header-logo.png" alt="Systems Plus Computer College of Caloocan Inc."></a>
+    </div>
+  </header>
+
+  <main class="site-main login-main">
+    <form class="login-box" action="home.html" method="get">
+      <div class="login-avatar">
+        <svg viewBox="0 0 92 92" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="46" cy="29" r="17" stroke-dasharray="30 12" transform="rotate(-70 46 29)"/>
+          <path d="M9 64 Q13 50 28 46"/>
+          <path d="M83 64 Q79 50 64 46"/>
+          <path d="M30 80 H62"/>
+        </svg>
+      </div>
+
+      <div class="login-field">
+        <label for="email">Email:</label>
+        <input id="email" name="email" type="email" autocomplete="email">
+      </div>
+      <div class="login-field">
+        <label for="password">Password:</label>
+        <input id="password" name="password" type="password" autocomplete="current-password">
+      </div>
+
+      <div class="login-actions">
+        <a class="pill-btn" href="registration.html">Register</a>
+        <button class="pill-btn pill-btn--primary" type="submit">Log in</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__bar"></div>
+  </footer>
+</body>
+</html>
